@@ -1,6 +1,8 @@
 # TechIntern.fyi
 
-This single page application allows for students to crowdsource internship data across technology companies. It is deployed from the release branch to [techintern.fyi](https://techintern.fyi) with Netlify. The project is built using React Apollo Client with Typescript. This web application utilizes the [Internships GraphQL API](https://github.com/leskaa/internships-graphql-api) that can be found at [internships-graphql-api.herokuapp.com/graphql](https://internships-graphql-api.herokuapp.com/graphql).
+> **Deprecated — unmaintained.** This repository is retained solely as a historical portfolio project. The frontend was hosted on Netlify, but its former Heroku backend is no longer available. The historical deployment cannot load internship data.
+
+This single-page app let students crowdsource internship data across technology companies. It used the [Internships GraphQL API](https://github.com/leskaa/internships-graphql-api).
 
 ## Create React App Scripts
 
