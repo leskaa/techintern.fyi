@@ -1,6 +1,6 @@
 import React from 'react';
 import { Form, Input, InputNumber, Select, Button, message } from 'antd';
-import gql from 'graphql-tag';
+import { gql } from 'apollo-boost';
 import { useMutation } from '@apollo/react-hooks';
 const { Option } = Select;
 

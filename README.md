@@ -4,29 +4,15 @@
 
 This single-page app let students crowdsource internship data across technology companies. It used the [Internships GraphQL API](https://github.com/leskaa/internships-graphql-api).
 
-## Create React App Scripts
+## Development
 
-In the project directory, you can run:
+Use Node.js 24 LTS (`nvm use`). Run `npm ci`, then:
 
-### `yarn start`
+- `npm start` runs the development server at [http://localhost:3000](http://localhost:3000). Run the API separately at `http://localhost:4000/graphql`, or set `VITE_GRAPHQL_URL` in `.env.local` to use another endpoint.
+- `npm test` watches tests in an interactive terminal; use `npm test -- --run` for a single run.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Deployment reference
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
-
-### `yarn test`
-
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Deploy the API separately and get its public HTTPS GraphQL URL. If the API is on a different origin, configure it to allow GraphQL POST requests and CORS preflights from your frontend's origin.
+2. Set `VITE_GRAPHQL_URL` to that full endpoint URL in the Netlify environment for the **Builds** scope and the deploy contexts you use. For local production builds, export the variable or set it in `.env.production.local`. The URL is embedded in the public frontend; do not put secrets in it.
+3. Run or trigger `npm run build`. It fails if the endpoint is missing or invalid and otherwise writes the site to `build/`, the Netlify publish directory. Rebuild and redeploy whenever the endpoint changes.

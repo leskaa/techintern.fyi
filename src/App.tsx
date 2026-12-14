@@ -1,21 +1,16 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ApolloClient from 'apollo-boost';
 import { ApolloProvider } from '@apollo/react-hooks';
 import { HashRouter, Switch, Route, Link } from 'react-router-dom';
 import './App.css';
 import ViewInternship from './pages/ViewInternship';
-import AddInternship from './pages/AddInternship';
-import AdminTool from './pages/AdminTool';
 import { Menu, Typography, Layout } from 'antd';
-import Title from 'antd/lib/typography/Title';
 const { Footer } = Layout;
+const { Title } = Typography;
 
-const client = new ApolloClient({
-  uri:
-    process.env.NODE_ENV === 'production'
-      ? 'https://internships-graphql-api.herokuapp.com/graphql'
-      : 'http://localhost:4000/graphql',
-});
+const AddInternship = lazy(() => import('./pages/AddInternship'));
+const AdminTool = lazy(() => import('./pages/AdminTool'));
+const client = new ApolloClient({ uri: __GRAPHQL_URL__ });
 
 const App: React.FC = () => {
   return (
@@ -53,17 +48,25 @@ const App: React.FC = () => {
               <Link to="/addinternship">Add Internship</Link>
             </Menu.Item>
           </Menu>
-          <Switch>
-            <Route path="/addinternship">
-              <AddInternship />
-            </Route>
-            <Route path="/admin">
-              <AdminTool />
-            </Route>
-            <Route path="/">
-              <ViewInternship />
-            </Route>
-          </Switch>
+          <Suspense
+            fallback={
+              <div className="page-content" role="status">
+                Loading page…
+              </div>
+            }
+          >
+            <Switch>
+              <Route path="/addinternship">
+                <AddInternship />
+              </Route>
+              <Route path="/admin">
+                <AdminTool />
+              </Route>
+              <Route path="/">
+                <ViewInternship />
+              </Route>
+            </Switch>
+          </Suspense>
           <Footer style={{ position: 'absolute', bottom: 0, width: '100%' }}>
             <div style={{ textAlign: 'center' }}>© {new Date().getFullYear()} TechIntern.fyi</div>
           </Footer>
